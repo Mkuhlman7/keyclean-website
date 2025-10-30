@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KeyClean - Winter Park Keyboard Cleaning</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <!-- Hero Section -->
+  <section class="text-center py-16 bg-white shadow">
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">Your Keyboard Is Dirtier Than a Toilet Seat</h1>
+    <p class="text-lg md:text-xl mb-6">Let Key Clean fix that. Local keyboard cleaning with doorstep pickup in Winter Park, FL.</p>
+    <a href="#booking" class="bg-blue-600 text-white px-6 py-4 rounded text-lg w-full sm:w-auto inline-block hover:bg-blue-700">Book a Cleaning Now</a>
+  </section>
+
+  <!-- How It Works -->
+  <section class="py-12 px-4 sm:px-6 md:px-8 max-w-5xl mx-auto">
+    <h2 class="text-3xl font-semibold text-center mb-10">How It Works</h2>
+    <div class="grid md:grid-cols-4 gap-6 text-center">
+      <div>
+        <span class="text-4xl">📅</span>
+        <h3 class="font-bold mt-2">1. Book</h3>
+        <p>Pick your date & fill out the form.</p>
+      </div>
+      <div>
+        <span class="text-4xl">🛍️</span>
+        <h3 class="font-bold mt-2">2. Bag It</h3>
+        <p>Tell us if you want to drop your keyboard off to us, or have us pick up and deliver to you (small charge may apply based on location).</p>
+      </div>
+      <div>
+        <span class="text-4xl">✨</span>
+        <h3 class="font-bold mt-2">3. We Clean</h3>
+        <p>We deep clean and sanitize it the same day.</p>
+      </div>
+      <div>
+        <span class="text-4xl">🚚</span>
+        <h3 class="font-bold mt-2">4. Delivered</h3>
+        <p>Your clean keyboard is back next day.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="bg-gray-100 py-12 px-4 text-center">
+    <h2 class="text-2xl md:text-3xl font-semibold mb-6">Pricing</h2>
+    <ul class="space-y-4">
+      <li><strong>Standard Keyboard:</strong> $25</li>
+      <li><strong>Mechanical Keyboard:</strong> $35</li>
+      <li class="text-green-600 font-semibold">First Clean: $10 Off</li>
+    </ul>
+  </section>
+
+  <!-- Booking Form -->
+  <section id="booking" class="py-12 px-4">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-semibold mb-6 text-center">Book Your Cleaning</h2>
+      <p class="mb-8 text-center text-gray-600">Fill out the form below and we'll confirm your service.</p>
+      
+      <form id="bookingForm" class="bg-white shadow-lg rounded-lg p-6 md:p-8 space-y-6">
+        
+        <!-- Name -->
+        <div>
+          <label for="name" class="block text-sm font-semibold mb-2">Full Name *</label>
+          <input type="text" id="name" name="name" required 
+                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label for="email" class="block text-sm font-semibold mb-2">Email Address *</label>
+          <input type="email" id="email" name="email" required 
+                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+        </div>
+
+        <!-- Phone -->
+        <div>
+          <label for="phone" class="block text-sm font-semibold mb-2">Phone Number *</label>
+          <input type="tel" id="phone" name="phone" required 
+                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+        </div>
+
+        <!-- Pickup or Drop-off -->
+        <div>
+          <label class="block text-sm font-semibold mb-3">Service Option *</label>
+          <div class="space-y-3">
+            <label class="flex items-start p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-blue-500 transition">
+              <input type="radio" name="serviceOption" value="pickup" required class="mt-1 mr-3">
+              <span class="flex-1">
+                <strong class="block">Pickup from My Address</strong>
+                <span class="text-sm text-gray-600 block mt-1">We'll pick up your keyboard from your doorstep</span>
+                
+                <!-- Delivery Charge Checkbox - only shows when pickup is selected -->
+                <div id="deliveryChargeCheckbox" style="display:none;" class="mt-3 ml-2">
+                  <label class="flex items-start">
+                    <input type="checkbox" id="deliveryConfirm" name="deliveryConfirm" class="mt-1 mr-2">
+                    <span class="text-sm text-gray-700">I understand there may be a delivery charge applied for pick up and delivery</span>
+                  </label>
+                </div>
+              </span>
+            </label>
+            
+            <label class="flex items-start p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-blue-500 transition">
+              <input type="radio" name="serviceOption" value="dropoff" required class="mt-1 mr-3">
+              <span class="flex-1">
+                <strong class="block">Drop Your Keyboard Off</strong>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Address (shown only for pickup) -->
+        <div id="addressField" style="display:none;">
+          <label for="address" class="block text-sm font-semibold mb-2">Pickup Address *</label>
+          <input type="text" id="address" name="address" 
+                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                 placeholder="Street address">
+          <input type="text" id="city" name="city" 
+                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent mt-2"
+                 placeholder="City" value="Winter Park">
+        </div>
+
+        <!-- Drop-off Details (shown only for drop-off) -->
+        <div id="dropoffField" style="display:none;">
+          <label class="block text-sm font-semibold mb-3">Choose Drop-off Location *</label>
+          <div class="space-y-3">
+            <label class="flex items-start p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-green-500 transition">
+              <input type="radio" name="dropoffLocation" value="altamonte" class="mt-1 mr-3">
+              <span class="flex-1">
+                <strong class="block">Altamonte Springs Location</strong>
+                <span class="text-sm text-gray-600 block mt-1">📍 200 S State Rd 434 #1071, Altamonte Springs, FL 32714</span>
+                <span class="text-xs text-gray-500 block mt-1">Yes, dropoff and pickup at the Panera Bread - our go to public spot for safety and convenience.</span>
+              </span>
+            </label>
+            
+            <label class="flex items-start p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-green-500 transition">
+              <input type="radio" name="dropoffLocation" value="winterpark" class="mt-1 mr-3">
+              <span class="flex-1">
+                <strong class="block">Winter Park Location</strong>
+                <span class="text-sm text-gray-600 block mt-1">📍 329 N Park Ave, Winter Park, FL 32789</span>
+                <span class="text-xs text-gray-500 block mt-1">Yes, dropoff and pickup at the Panera Bread - our go to public spot for safety and convenience.</span>
+              </span>
+            </label>
+            
+            <label class="flex items-start p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-green-500 transition">
+              <input type="radio" name="dropoffLocation" value="other" class="mt-1 mr-3">
+              <span class="flex-1">
+                <strong class="block">Other</strong>
+                <span class="text-sm text-gray-600 block mt-1">Discuss via text/call later</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Address field for "Other" dropoff option (optional) -->
+        <div id="otherAddressField" style="display:none;">
+          <label for="otherAddress" class="block text-sm font-semibold mb-2">Address (Optional - or discuss later)</label>
+          <input type="text" id="otherAddress" name="otherAddress" 
+                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                 placeholder="Street address">
+          <input type="text" id="otherCity" name="otherCity" 
+                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent mt-2"
+                 placeholder="City">
+        </div>
+
+        <!-- Keyboard Type -->
+        <div>
+          <label for="keyboardType" class="block text-sm font-semibold mb-2">Keyboard Type *</label>
+          <select id="keyboardType" name="keyboardType" required 
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+            <option value="">Select type...</option>
+            <option value="standard">Standard Keyboard - $25</option>
+            <option value="mechanical">Mechanical Keyboard - $35 (we remove/clean all keys individually)</option>
+          </select>
+        </div>
+
+        <!-- Preferred Date -->
+        <div>
+          <label for="preferredDate" class="block text-sm font-semibold mb-2">Preferred Service Date *</label>
+          <input type="date" id="preferredDate" name="preferredDate" required 
+                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+        </div>
+
+        <!-- Additional Notes -->
+        <div>
+          <label for="notes" class="block text-sm font-semibold mb-2">Additional Notes (Optional)</label>
+          <textarea id="notes" name="notes" rows="3" 
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder="Any special instructions or concerns..."></textarea>
+        </div>
+
+        <!-- Payment Notice -->
+        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+          <p class="text-sm text-gray-700">
+            <strong>💳 Payment:</strong> Payment is due upon service completion. Our goal is simple: ensure you're thrilled with your clean keyboard and our professional service.
+          </p>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" 
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-lg text-lg transition shadow-md">
+          Book My Cleaning
+        </button>
+
+      </form>
+    </div>
+  </section>
+
+  <div class="mt-8 text-center bg-blue-50 p-6 rounded-lg shadow-md">
+  <p class="text-lg font-semibold mb-4">"Don't want to fill out the form?" no problem 😊 text us directly</p>
+  <a href="tel:4074951311" class="block md:inline-block bg-blue-600 hover:bg-blue-700 text-white text-lg font-medium py-3 px-6 rounded-lg mb-3 md:mb-0 md:mr-4">
+    📞 Call Us Now
+  </a>
+  <a href="sms:4074951311" class="block md:inline-block bg-green-600 hover:bg-green-700 text-white text-lg font-medium py-3 px-6 rounded-lg">
+    💬 Text Us Now
+  </a>
+</div>
+
+<div class="mt-10 bg-yellow-100 border-l-4 border-yellow-500 p-6 text-center rounded-lg shadow-md">
+  <h2 class="text-2xl font-extrabold text-gray-900 mb-2">📞 Call or Text Now</h2>
+  <p class="text-xl font-semibold text-gray-800">407-495-1311</p>
+  <div class="mt-4">
+    <a href="tel:4074951311" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg text-lg">
+      Call Us
+    </a>
+    <a href="sms:4074951311" class="inline-block bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg text-lg ml-3">
+      Text Us
+    </a>
+  </div>
+</div>
+
+
+
+  <!-- About Section -->
+  <section class="bg-white py-12 px-4 text-center">
+    <h2 class="text-2xl md:text-3xl font-semibold mb-6">About KeyClean</h2>
+    <p class="max-w-2xl mx-auto">Hi, I'm Michael. I started KeyClean to help remote workers and gamers keep their setups clean and healthy. No more crusty crumbs or sticky keys—just clean, satisfying typing. I handle every keyboard with care and deliver it back feeling better than brand new.</p>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="bg-gray-100 py-12 px-4 text-center">
+    <h2 class="text-2xl md:text-3xl font-semibold mb-6">What Customers Are Saying</h2>
+    <div class="max-w-xl mx-auto italic">
+      <p>"I didn't realize how nasty my keyboard was until I got it back spotless. It looks and feels brand new." – Henry K.</p>
+    </div>
+
+  <section class="bg-gray-100 py-12 px-4 text-center">
+    <div class="max-w-xl mx-auto italic">
+      <p>"I never thought about how dirty my keyboard actually was until I found Key Clean. Sent it and got it back from Key Clean. It was super clean and looked SO MUCH better! The pickup and drop-off service was super convenient, too. I'm definitely booking another cleaning in the future." – Lena</p>
+    </div>
+  </section>
+
+ <div class="mt-8 text-center space-y-6">
+  <h2 class="text-2xl font-extrabold text-gray-900 mb-4">💳 Pay for Booking Online Here:</h2>
+
+  <!-- Regular Keyboard Button -->
+  <a href="https://book.stripe.com/fZu8wPdebdBUdcP3Lu5gc00" target="_blank" rel="noopener noreferrer"
+     class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-8 rounded-lg text-lg shadow-md">
+    🧼⌨️ Regular Keyboard – $25
+  </a>
+
+  <!-- Mechanical Keyboard Button -->
+  <a href="https://book.stripe.com/eVqeVdca7eFYfkXci05gc01" target="_blank" rel="noopener noreferrer"
+     class="inline-block bg-purple-600 hover:bg-purple-700 text-white font-bold py-4 px-8 rounded-lg text-lg shadow-md">
+    🔧⌨️ Mechanical Keyboard – $35
+  </a>
+</div>
+
+
+  <!-- Instagram Feed Placeholder -->
+  <section class="py-12 px-4 text-center">
+    <h2 class="text-2xl md:text-3xl font-semibold mb-6">Before & After Gallery</h2>
+    <p class="mb-4">Follow us on Instagram <a href="https://instagram.com/keycleanorlando25" class="min-h-[48px] text-blue-600">@keycleanorlando25</a></p>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <img src="/images/before1.jpg" alt="Dirty keyboard" class="rounded shadow">
+      <img src="/images/after1.jpg" alt="Clean keyboard" class="rounded shadow">
+      <img src="/images/before2.jpg" alt="Dirty keyboard" class="rounded shadow">
+      <img src="/images/after2.jpg" alt="Clean keyboard" class="rounded shadow">
+    </div>
+  </section>
+
+  <div class="fixed bottom-0 inset-x-0 bg-blue-600 text-white text-center py-3 shadow-lg z-50 md:hidden">
+  <a href="#booking" class="text-lg font-semibold">📅 Book Your Clean →</a>
+</div>
+
+  <script>
+    // Show/hide delivery charge checkbox when pickup radio is clicked
+    document.querySelectorAll('input[name="serviceOption"]').forEach(radio => {
+      radio.addEventListener('click', function() {
+        const deliveryCheckboxDiv = document.getElementById('deliveryChargeCheckbox');
+        const deliveryCheckbox = document.getElementById('deliveryConfirm');
+        
+        if (this.value === 'pickup') {
+          deliveryCheckboxDiv.style.display = 'block';
+        } else {
+          deliveryCheckboxDiv.style.display = 'none';
+          deliveryCheckbox.checked = false;
+        }
+      });
+    });
+
+    // Show/hide address or dropoff field based on service option
+    document.querySelectorAll('input[name="serviceOption"]').forEach(radio => {
+      radio.addEventListener('change', function() {
+        const addressField = document.getElementById('addressField');
+        const dropoffField = document.getElementById('dropoffField');
+        const otherAddressField = document.getElementById('otherAddressField');
+        const addressInput = document.getElementById('address');
+        const deliveryConfirm = document.getElementById('deliveryConfirm');
+        
+        if (this.value === 'pickup') {
+          addressField.style.display = 'block';
+          dropoffField.style.display = 'none';
+          otherAddressField.style.display = 'none';
+          addressInput.required = true;
+          deliveryConfirm.required = true;
+        } else {
+          addressField.style.display = 'none';
+          dropoffField.style.display = 'block';
+          otherAddressField.style.display = 'none';
+          addressInput.required = false;
+          deliveryConfirm.required = false;
+          
+          // Make dropoff location selection required
+          document.querySelectorAll('input[name="dropoffLocation"]').forEach(loc => {
+            loc.required = true;
+          });
+        }
+      });
+    });
+
+    // Show/hide address field when "Other" dropoff location is selected
+    document.querySelectorAll('input[name="dropoffLocation"]').forEach(radio => {
+      radio.addEventListener('change', function() {
+        const otherAddressField = document.getElementById('otherAddressField');
+        
+        if (this.value === 'other') {
+          otherAddressField.style.display = 'block';
+        } else {
+          otherAddressField.style.display = 'none';
+        }
+      });
+    });
+
+    // Form submission handler
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Additional validation for pickup delivery charge checkbox
+      const serviceOption = document.querySelector('input[name="serviceOption"]:checked');
+      if (serviceOption && serviceOption.value === 'pickup') {
+        const deliveryConfirm = document.getElementById('deliveryConfirm');
+        if (!deliveryConfirm.checked) {
+          alert('Please acknowledge the delivery charge to continue.');
+          return;
+        }
+      }
+      
+      // Additional validation for dropoff location
+      if (serviceOption && serviceOption.value === 'dropoff') {
+        const dropoffLocation = document.querySelector('input[name="dropoffLocation"]:checked');
+        if (!dropoffLocation) {
+          alert('Please select a drop-off location.');
+          return;
+        }
+      }
+      
+      // Collect form data
+      const formData = new FormData(this);
+      const data = Object.fromEntries(formData);
+      
+      // Here you can:
+      // 1. Send to your Google Form (requires form field mapping)
+      // 2. Send to an email service
+      // 3. Send to your backend
+      
+      // For now, show success message
+      alert('Thank you! We\'ll confirm your booking shortly via email or text.');
+      this.reset();
+      
+      // Reset conditional fields
+      document.getElementById('addressField').style.display = 'none';
+      document.getElementById('dropoffField').style.display = 'none';
+      document.getElementById('otherAddressField').style.display = 'none';
+      document.getElementById('deliveryChargeCheckbox').style.display = 'none';
+    });
+  </script>
+
+</body>
+</html>
